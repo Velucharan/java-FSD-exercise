@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Employee Management — Spring Boot Build Guide</title>
+<style>
+:root{--navy:#172b62;--blue:#3157c8;--pale:#edf2ff;--bg:#f4f6fb;--ink:#172033;--muted:#667085;--line:#dce2ec;--green:#0e8a72;--code:#111827}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
+header{height:64px;background:var(--navy);color:white;display:flex;align-items:center;padding:0 20px;gap:12px;position:sticky;top:0;z-index:5}.logo{background:white;color:var(--navy);font-weight:900;border-radius:9px;padding:5px 9px}.sub{font-size:12px;color:#d5def7}.actions{margin-left:auto;display:flex;gap:8px}button{cursor:pointer;border:0;border-radius:8px;padding:8px 11px;font-weight:650}.topbtn{background:#ffffff18;color:white;border:1px solid #ffffff55}
+aside{position:fixed;top:64px;bottom:0;width:270px;background:white;border-right:1px solid var(--line);padding:16px 12px;overflow:auto;z-index:4;transition:.2s}.nav a{display:block;text-decoration:none;color:#475467;padding:8px 10px;border-radius:8px;font-size:13px}.nav a:hover,.nav a.active{background:var(--pale);color:var(--blue);font-weight:700}.smallcap{font-size:11px;color:#8993a7;font-weight:800;letter-spacing:1px;padding:8px 10px;text-transform:uppercase}.progress{margin:14px 7px;background:#f4f6fb;padding:12px;border:1px solid var(--line);border-radius:10px;font-size:12px}.track{height:7px;background:#dce2ec;border-radius:10px;margin-top:8px;overflow:hidden}.fill{height:100%;width:0;background:var(--green)}
+main{margin-left:270px;padding:30px clamp(16px,4vw,55px) 70px;max-width:1550px}.hero{background:linear-gradient(120deg,#172b62,#3157c8);color:white;padding:32px;border-radius:18px}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0}.hero p{max-width:760px;color:#e4eaff}.pills span{display:inline-block;border:1px solid #ffffff55;background:#ffffff18;border-radius:20px;padding:4px 10px;font-size:12px;margin:3px}
+section{scroll-margin-top:80px;margin-top:32px}.heading{display:flex;gap:12px;margin-bottom:13px}.num{background:#e6edff;color:var(--blue);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;font-weight:900;flex-shrink:0}h2{font-size:23px;margin:0 0 3px}h3{font-size:17px;margin:16px 0 8px}.desc{margin:0;color:var(--muted);font-size:14px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:19px 21px;margin:12px 0;box-shadow:0 3px 12px #14234a08}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f3f5fa;color:#46516a}
+.code{background:var(--code);border-radius:11px;overflow:hidden;margin:12px 0}.codehead{background:#263244;color:#d5deeb;padding:7px 12px;display:flex;justify-content:space-between;font-size:12px}.copy{background:#43516a;color:white;border:1px solid #65738a;font-size:11px}pre{margin:0;padding:16px;overflow:auto;color:#e5e7eb;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;tab-size:4}.path{font-size:12px;color:var(--muted)}.note{padding:12px 14px;background:#edf3ff;border-left:4px solid var(--blue);border-radius:7px;margin:12px 0;font-size:14px}.warn{background:#fff6df;border-left-color:#d39b24}.good{background:#e9f7f2;border-left-color:var(--green)}.tag{font:700 11px ui-monospace;background:#e8efff;color:#3157c8;border-radius:5px;padding:4px 7px}.checklist label{display:block;margin:8px 0;font-size:14px}.checklist input{accent-color:var(--green);margin-right:8px}.quizopt{display:block;padding:7px;border:1px solid var(--line);border-radius:7px;margin:6px 0}.footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:850px){aside{transform:translateX(-100%)}aside.open{transform:translateX(0)}main{margin-left:0;padding:20px 14px 60px}.menu{display:inline-block!important}.hero{padding:24px}}
+.menu{display:none}
+body.navhidden aside{display:none}body.navhidden main{margin-left:auto;margin-right:auto}
+</style>
+<style>
+:root{--t-brand:#2B4C8C;--t-brand-700:#1E3A70;--t-brand-900:#0F2147;--t-brand-50:#F1F4FA;--t-brand-100:#E1E8F5;
+--t-ink:#0F172A;--t-body:#334155;--t-muted:#64748B;--t-line:#E2E8F0;--t-bg:#F7F9FC;--t-surface:#FFFFFF;--t-code:#0B1220;--t-gold:#E3B341;
+--tb-h:60px;--dw:280px}
+html{scroll-padding-top:calc(var(--tb-h) + 16px)}
+body{background:var(--t-bg)!important;color:var(--t-body);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,b,strong,th{color:var(--t-ink)}
+h2{font-size:1.375rem!important;font-weight:650;letter-spacing:-.01em;margin:0 0 10px!important}
+h3{font-size:1.0625rem!important;font-weight:600}
+p{color:var(--t-body)}
+.muted,.lead{color:var(--t-muted)!important}
+code,pre,.tree,.inlinecode{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+.tb{position:sticky!important;top:0;z-index:60;height:var(--tb-h);display:flex!important;align-items:center;gap:14px;padding:0 20px 0 12px!important;background:var(--t-surface)!important;border-bottom:1px solid var(--t-line);box-shadow:none!important;color:var(--t-ink)}
+.tb .tb-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tb .tb-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.tb .tb-brand span{display:flex;flex-direction:column;line-height:1.15}
+.tb .tb-brand b{font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--t-brand)}
+.tb .tb-brand small{font-size:11px;color:var(--t-muted);font-weight:500}
+.tb .tb-sep{width:1px;height:28px;background:var(--t-line);flex:none}
+.tb .tb-title{font-size:14px;font-weight:600;color:var(--t-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .tb-actions{margin-left:auto;display:flex;align-items:center;gap:4px}
+.tb-btn{display:inline-flex!important;align-items:center;gap:8px;height:36px;padding:0 12px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:var(--t-body)!important;font:500 13.5px/1 Inter,system-ui,sans-serif!important;cursor:pointer}
+.tb-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tb-btn.icon{width:38px;padding:0!important;justify-content:center}
+.drawer{position:fixed!important;top:var(--tb-h)!important;left:0;width:var(--dw)!important;height:calc(100vh - var(--tb-h))!important;z-index:50;overflow-y:auto!important;background:var(--t-surface)!important;border-right:1px solid var(--t-line)!important;padding:22px 14px 28px!important;transform:translateX(-100%);transition:transform .25s ease}
+body.drawer-open .drawer{transform:none}
+.drawer a{display:block!important;position:relative;padding:7px 10px 7px 14px!important;margin:1px 0!important;border-radius:6px!important;font-size:13.5px!important;color:var(--t-body)!important;text-decoration:none}
+.drawer a.active{background:var(--t-brand-50)!important;color:var(--t-brand)!important;font-weight:600!important}
+.shift{transition:margin-left .25s ease}
+@media(min-width:1024px){body.drawer-open .shift{margin-left:var(--dw)!important}}
+.page{display:block!important;margin:0!important;padding:32px clamp(16px,3vw,40px) 16px!important}
+.hero-band{position:relative;background:linear-gradient(135deg,#0F2147 0%,#1E3A70 60%,#2B4C8C 100%)!important;color:#fff;padding:44px clamp(16px,3vw,40px) 46px!important}
+.hero-band .eyebrow{display:block;font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase;color:var(--t-gold)!important;margin:0 0 12px}
+.hero-band h1{color:#fff!important;font-size:clamp(1.9rem,3.4vw,2.6rem)!important;font-weight:700!important;line-height:1.15!important;margin:0 0 14px!important}
+.hero-band p{color:#CBD5E1!important;max-width:720px;font-size:15.5px;margin:0!important}
+.hero-band .pills span{display:inline-block;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#E2E8F0;border-radius:6px;padding:5px 10px;font-size:12.5px;font-weight:500;margin:0 8px 8px 0}
+.hero-band .pills{margin-top:22px}
+.card{background:var(--t-surface)!important;border:1px solid var(--t-line)!important;padding:24px 28px!important;border-radius:12px!important;margin:14px 0!important}
+pre{background:var(--t-code)!important;color:#E2E8F0!important;border-radius:10px!important;font-size:13px!important;line-height:1.6!important}
+.codehead{background:#131D31!important;color:#CBD5E1!important;align-items:center;padding:8px 14px!important;font-family:"JetBrains Mono",monospace;font-size:12px!important}
+.t-footer{display:flex!important;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--t-surface);border-top:1px solid var(--t-line);padding:20px clamp(16px,3vw,40px)!important;margin:24px 0 0!important;color:var(--t-muted);font-size:12.5px!important}
+</style>
+</head>
+<body class="drawer-open">
+<div class="tb"><div class="tb-left"><button type="button" class="tb-btn icon" id="tbDrawer" aria-label="Toggle contents" title="Toggle contents" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button><a class="tb-brand" href="#"><span><b>T.I.M.E.</b><small>Triumphant Institute of Management Education</small></span></a><span class="tb-sep"></span><span class="tb-title">Employee Management System</span></div><div class="tb-actions"><button type="button" class="tb-btn" id="tbPrint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span class="lbl">Print</span></button><button type="button" class="tb-btn" id="tbFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Full screen</span></button></div></div><div class="backdrop"></div>
+
+<aside id="side" class="drawer" aria-label="Contents"><div class="smallcap">Learning path</div><nav class="nav" id="nav"><a href="#overview">Overview</a><a href="#setup">1 · Setup &amp; run</a><a href="#structure">2 · Folder structure</a><a href="#main">3 · Main class</a><a href="#model">4 · Model</a><a href="#dto">5 · DTOs</a><a href="#config">6 · Configuration</a><a href="#exceptions">7 · Exceptions</a><a href="#service">8 · Service logic</a><a href="#controller">9 · Controller APIs</a><a href="#swagger">10 · Swagger</a><a href="#test">11 · Test APIs</a><a href="#flow">12 · End-to-end flow</a><a href="#challenge">13 · Practice &amp; completion</a></nav><div class="progress"><b>Guide progress <span id="pct" style="float:right">0%</span></b><div class="track"><div class="fill" id="fill"></div></div><div id="count">0 of 14 sections visited</div></div></aside>
+<section class="hero-band shift" id="overview"><div class="hero"><div class="eyebrow">Copy · Paste · Execute</div><h1>Employee Management System</h1><p>Build a Spring Boot REST API from scratch. This second exercise extends User Management with date, numeric, regex, collection and business-rule validation.</p><div class="pills"><span>Java 21</span><span>Spring Boot 3.5.7</span><span>Maven</span><span>ArrayList storage</span><span>Swagger UI</span></div></div></section>
+<main class="page shift">
+<section id="setup"><div class="heading"><div class="num">01</div><div><h2>Create the Spring Boot project</h2><p class="desc">Generate the project using Spring Initializr.</p></div></div><div class="card">
+<p>Project settings: Group <code>com.training</code>, Artifact <code>employee-management</code>, Package <code>com.training.employeemanagement</code>, Java 21, Spring Boot 3.5.7.</p>
+</div></section>
+<section id="challenge"><div class="heading"><div class="num">13</div><div><h2>Practice challenges and submission checklist</h2><p class="desc">All core APIs and Level 1–3 extensions implemented.</p></div></div>
+<div class="card checklist"><h3>Final submission checklist</h3>
+<label><input type="checkbox" checked/> Project builds successfully</label>
+<label><input type="checkbox" checked/> All packages and Java files are present</label>
+<label><input type="checkbox" checked/> Employee registration works</label>
+<label><input type="checkbox" checked/> All CRUD endpoints work</label>
+<label><input type="checkbox" checked/> Duplicate email and mobile are rejected</label>
+<label><input type="checkbox" checked/> Validation errors are returned correctly</label>
+<label><input type="checkbox" checked/> Department and employment filters work</label>
+<label><input type="checkbox" checked/> Swagger UI is accessible</label>
+</div></section></main>
+<footer class="t-footer shift"><div class="f-org">Triumphant Institute of Management Education Pvt. Ltd.</div><div>Employee Management System · Spring Boot Interactive Guide · © 2026 T.I.M.E.</div></footer>
+</body></html>
