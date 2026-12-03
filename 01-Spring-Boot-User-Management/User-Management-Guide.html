@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Spring Boot User Registration — Build Guide</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#182230;--muted:#637083;--line:#e3e8ef;--blue:#315efb;--blue2:#eaf0ff;--green:#16845b;--amber:#a96812;--code:#111827;--shadow:0 10px 30px #17233b0d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#101d36,#203c70);color:white;padding:34px max(24px,calc((100% - 1400px)/2));}
+.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:#b9caff;font-weight:800}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:10px 0}header p{max-width:780px;color:#dce6ff;margin:12px 0 0}
+.shell{max-width:1400px;margin:24px auto;padding:0 20px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px}
+aside{position:sticky;top:16px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);max-height:calc(100vh - 32px);overflow:auto}
+.progress{height:7px;background:#edf0f5;border-radius:20px;overflow:hidden;margin:10px 0 16px}.progress span{display:block;height:100%;width:0;background:var(--blue);transition:width .25s}
+nav a{display:block;text-decoration:none;color:#4b586a;padding:8px 10px;border-radius:8px;font-size:13px;margin:2px 0}nav a:hover,nav a.active{background:var(--blue2);color:var(--blue);font-weight:700}
+main{min-width:0}.intro,.step,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:var(--shadow)}
+h2{font-size:23px;margin:0 0 8px}h3{font-size:17px;margin:22px 0 8px}p{margin:8px 0;color:#425064}.muted{color:var(--muted)}.tag{display:inline-block;background:#edf2ff;color:#315efb;padding:3px 9px;border-radius:30px;font-size:11px;font-weight:800;margin-bottom:8px}
+.callout{border-left:3px solid var(--blue);background:#f2f6ff;padding:12px 15px;border-radius:0 10px 10px 0;margin:14px 0;color:#34445c}.warning{border-left-color:#d18a22;background:#fff8eb}
+.stephead{display:flex;gap:12px;align-items:flex-start}.num{width:34px;height:34px;border-radius:10px;background:var(--blue2);color:var(--blue);font-weight:900;display:grid;place-items:center;flex:none}
+.codebox{background:var(--code);border-radius:12px;overflow:hidden;margin:12px 0 18px;color:#e5e7eb}.codebar{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:#202b3d;color:#c5d0e0;font-size:12px}.codebar button,.btn{border:0;border-radius:8px;background:#e9efff;color:#254bd1;padding:7px 11px;font-weight:700;cursor:pointer}.codebar button:hover,.btn:hover{filter:brightness(.96)}pre{margin:0;padding:17px;overflow:auto;max-height:560px;font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre}
+.inlinecode{background:#f0f3f8;padding:2px 5px;border-radius:5px;font-family:ui-monospace,monospace;font-size:.9em}
+ul,ol{padding-left:22px;color:#425064}li{margin:5px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mini{border:1px solid var(--line);border-radius:12px;padding:14px}.mini b{display:block;margin-bottom:4px}.tree{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:16px;font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;tab-size:4;display:block;width:max-content;min-width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #eef1f5}.check input{margin-top:5px;accent-color:var(--blue)}.check label{cursor:pointer}
+.api{border:1px solid var(--line);border-radius:12px;margin:10px 0;overflow:hidden}.api summary{padding:12px 14px;cursor:pointer;font-weight:750;list-style:none;display:flex;gap:10px;align-items:center}.method{font:700 11px ui-monospace;padding:4px 7px;border-radius:5px;background:#e9f8f1;color:#13764e}.api details{padding:0 14px 14px}.api pre{border-radius:8px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{background:#f0f3f8;color:#455268;border:1px solid var(--line);padding:8px 12px;border-radius:8px;cursor:pointer}.tabs button.active{background:var(--blue);color:white;border-color:var(--blue)}
+.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:16px 0}.flow span{background:#eef3ff;border:1px solid #dbe5ff;padding:9px 12px;border-radius:9px;font-weight:700}.flow i{color:#8793a6;font-style:normal}
+footer{max-width:1400px;margin:0 auto;padding:0 20px 35px;color:var(--muted);font-size:12px}
+@media(max-width:850px){.shell{grid-template-columns:1fr}aside{position:relative;top:auto;max-height:none}.grid{grid-template-columns:1fr}}
+</style><style>
+/* ================= T.I.M.E. professional theme ================= */
+:root{--t-brand:#2B4C8C;--t-brand-700:#1E3A70;--t-brand-900:#0F2147;--t-brand-50:#F1F4FA;--t-brand-100:#E1E8F5;
+--t-ink:#0F172A;--t-body:#334155;--t-muted:#64748B;--t-line:#E2E8F0;--t-bg:#F7F9FC;--t-surface:#FFFFFF;--t-code:#0B1220;--t-gold:#E3B341;
+--tb-h:60px;--dw:280px}
+[data-theme="dark"]{--t-brand:#8FB0F0;--t-brand-700:#B9CCF5;--t-brand-50:#1A2742;--t-brand-100:#233457;--t-ink:#E8EEF8;--t-body:#C4CEDD;--t-muted:#94A3B8;--t-line:#263449;--t-bg:#0B1220;--t-surface:#111A2B;--t-code:#070C16}
+html{scroll-padding-top:calc(var(--tb-h) + 16px)}
+body{background:var(--t-bg)!important;color:var(--t-body);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif!important;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3,b,strong,th{color:var(--t-ink)}
+h2{font-size:1.375rem!important;font-weight:650;letter-spacing:-.01em;margin:0 0 10px!important}
+h3{font-size:1.0625rem!important;font-weight:600}
+p{color:var(--t-body)}
+.muted,.lead{color:var(--t-muted)!important}
+code,pre,.tree,.inlinecode{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0}
+::selection{background:rgba(43,76,140,.2)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--t-brand);outline-offset:2px}
+
+/* ---------- Top bar ---------- */
+.tb{position:sticky!important;top:0;z-index:60;height:var(--tb-h);display:flex!important;align-items:center;gap:14px;padding:0 20px 0 12px!important;background:var(--t-surface)!important;border-bottom:1px solid var(--t-line);box-shadow:none!important;color:var(--t-ink)}
+.tb .tb-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tb .tb-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.tb .tb-brand img{width:36px;height:36px;flex:none}
+.tb .tb-brand span{display:flex;flex-direction:column;line-height:1.15}
+.tb .tb-brand b{font-size:15px;font-weight:700;letter-spacing:.06em;color:var(--t-brand)}
+.tb .tb-brand small{font-size:11px;color:var(--t-muted);font-weight:500}
+.tb .tb-sep{width:1px;height:28px;background:var(--t-line);flex:none}
+.tb .tb-title{font-size:14px;font-weight:600;color:var(--t-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .tb-actions{margin-left:auto;display:flex;align-items:center;gap:4px}
+.tb-btn{display:inline-flex!important;align-items:center;gap:8px;height:36px;padding:0 12px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;color:var(--t-body)!important;font:500 13.5px/1 Inter,system-ui,sans-serif!important;cursor:pointer;transform:none!important;transition:background .15s,color .15s}
+.tb-btn:hover{background:var(--t-brand-50)!important;color:var(--t-brand)!important}
+.tb-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tb-btn.icon{width:38px;padding:0!important;justify-content:center}
+body.drawer-open .tb-btn.icon{background:var(--t-brand-50)!important;color:var(--t-brand)!important}
+
+/* ---------- Side drawer ---------- */
+.drawer{position:fixed!important;top:var(--tb-h)!important;left:0;bottom:auto!important;width:var(--dw)!important;max-height:none!important;height:calc(100vh - var(--tb-h))!important;height:calc(100dvh - var(--tb-h))!important;z-index:50;margin:0!important;
+ display:block!important;overflow-y:auto!important;white-space:normal!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ background:var(--t-surface)!important;border:0!important;border-right:1px solid var(--t-line)!important;border-radius:0!important;box-shadow:none!important;
+ padding:22px 14px 28px!important;transform:translateX(-100%);transition:transform .25s ease}
+body.drawer-open .drawer{transform:none}
+.drawer > b,.drawer > strong{display:block!important;font-size:11px!important;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--t-muted)!important;margin:0 10px 10px!important}
+.drawer a{display:block!important;position:relative;padding:7px 10px 7px 14px!important;margin:1px 0!important;border-radius:6px!important;font-size:13.5px!important;font-weight:450;color:var(--t-body)!important;text-decoration:none;background:none!important;box-shadow:none!important}
+.drawer a:hover{background:var(--t-brand-50)!important;color:var(--t-ink)!important}
+.drawer a.active{background:var(--t-brand-50)!important;color:var(--t-brand)!important;font-weight:600!important}
+.drawer a.active::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:3px;background:var(--t-brand)}
+.drawer .progress{margin:4px 10px 6px!important}.drawer > small{display:block;margin:0 10px 14px;font-size:12px}
+.drawer nav{display:block!important;position:static!important;padding:0!important;border:0!important;background:none!important;max-height:none!important;box-shadow:none!important}
+.backdrop{display:none;position:fixed;inset:var(--tb-h) 0 0 0;background:rgba(15,23,42,.45);z-index:45}
+
+/* ---------- Content offset ---------- */
+.shift{transition:margin-left .25s ease}
+@media(min-width:1024px){body.drawer-open .shift{margin-left:var(--dw)!important}}
+@media(max-width:1023px){body.drawer-open .backdrop{display:block}body.drawer-open .drawer{box-shadow:0 10px 40px rgba(15,23,42,.25)!important}
+ .tb .tb-brand small,.tb .tb-sep,.tb .tb-title{display:none}.tb-btn .lbl{display:none}.tb-btn{width:38px;padding:0!important;justify-content:center}}
+.page{display:block!important;max-width:none!important;width:auto!important;margin:0!important;padding:32px clamp(16px,3vw,40px) 16px!important}
+.page > main{max-width:none;margin:0 auto!important}
+
+/* ---------- Hero band ---------- */
+.hero-band{position:relative;box-shadow:none!important;background:linear-gradient(135deg,#0F2147 0%,#1E3A70 60%,#2B4C8C 100%)!important;color:#fff;padding:44px clamp(16px,3vw,40px) 46px!important;margin:0!important;border:0!important;border-radius:0!important;overflow:hidden}
+.hero-band::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:56px solid rgba(255,255,255,.04);pointer-events:none}
+.hero-band .hero{max-width:none!important;margin:0 auto!important;padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;position:relative;z-index:1}
+.hero-band .eyebrow{display:block;font-size:11.5px!important;font-weight:600!important;letter-spacing:.14em;text-transform:uppercase;color:var(--t-gold)!important;opacity:1!important;margin:0 0 12px}
+.hero-band h1{color:#fff!important;font-size:clamp(1.9rem,3.4vw,2.6rem)!important;font-weight:700!important;line-height:1.15!important;letter-spacing:-.02em!important;margin:0 0 14px!important}
+.hero-band p{color:#CBD5E1!important;max-width:720px;font-size:15.5px;margin:0!important}
+.hero-band .chips,.hero-band .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.hero-band .chip,.hero-band .pill{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.16)!important;color:#E2E8F0!important;border-radius:6px!important;padding:5px 10px!important;font-size:12.5px!important;font-weight:500}
+
+/* ---------- Content cards ---------- */
+main section,.section,.intro,.step,.panel{background:var(--t-surface)!important;border:1px solid var(--t-line)!important;border-radius:12px!important;box-shadow:0 1px 2px rgba(15,23,42,.04)!important;padding:30px 32px!important;margin:0 0 20px!important}
+.tile,.card,.mini{background:var(--t-surface)!important;border:1px solid var(--t-line)!important;border-radius:10px!important;padding:16px 18px!important;box-shadow:none!important}
+.tile b,.card h3,.mini b{color:var(--t-ink)!important;font-weight:600}
+.callout{background:var(--t-brand-50)!important;border:0!important;border-left:3px solid var(--t-brand)!important;border-radius:0 8px 8px 0!important;color:var(--t-body)!important;padding:12px 16px!important}
+.callout.warn,.callout.warning{background:#FFF8EB!important;border-left-color:#D97706!important}
+.callout.good,.callout.success{background:#EFFAF4!important;border-left-color:#15803D!important}
+[data-theme="dark"] .callout.success{background:#10291d!important}
+table{width:100%;border:1px solid var(--t-line)!important;border-collapse:separate!important;border-spacing:0;border-radius:10px;overflow:hidden;font-size:14px!important}
+th{background:var(--t-bg)!important;font-size:11.5px!important;font-weight:600!important;letter-spacing:.06em;text-transform:uppercase;color:var(--t-muted)!important}
+th,td{padding:11px 14px!important;border-bottom:1px solid var(--t-line)!important}
+tr:last-child td{border-bottom:0!important}
+pre{background:var(--t-code)!important;color:#E2E8F0!important;border:1px solid #1C2840;border-radius:10px!important;font-size:13px!important;line-height:1.6!important}
+.copy{background:rgba(255,255,255,.06)!important;color:#CBD5E1!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:6px!important;font-size:12px!important;padding:4px 10px!important}
+.copy:hover{background:rgba(255,255,255,.12)!important;color:#fff!important}
+.codebox{border:1px solid #1C2840;border-radius:10px!important}.codebar{background:#131D31!important}
+.codebar button{background:rgba(255,255,255,.08)!important;color:#E2E8F0!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:6px!important;font-weight:500!important}
+.inlinecode,p code,li code,td code,.tile code{background:var(--t-brand-50);color:var(--t-brand-700);padding:1px 5px;border-radius:4px;font-size:.88em}
+pre code{background:none!important;color:inherit!important;padding:0!important}
+button.primary,.tab.active,.tabs button.active{background:var(--t-brand)!important;border-color:var(--t-brand)!important;color:#fff!important}
+main button{border-radius:8px!important;font-weight:500}
+.node,.flow span{background:var(--t-brand-50)!important;border:1px solid var(--t-brand-100)!important;color:var(--t-ink)!important;border-radius:8px!important;font-weight:600!important}
+.arrow,.flow i{color:var(--t-brand)!important}
+.tag,.badge{background:var(--t-brand-50)!important;color:var(--t-brand)!important;border-radius:4px!important;letter-spacing:.06em}
+.num{background:var(--t-brand)!important;color:#fff!important;border-radius:8px!important}
+.progress span,.progress>span{background:var(--t-brand)!important}
+.checklist input,.check input{accent-color:var(--t-brand)}
+
+/* ---------- Footer ---------- */
+.t-footer{display:flex!important;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;text-align:left!important;background:var(--t-surface);border-top:1px solid var(--t-line);padding:20px clamp(16px,3vw,40px)!important;margin:24px 0 0!important;max-width:none!important;color:var(--t-muted);font-size:12.5px!important}
+.t-footer .f-org{display:flex;align-items:center;gap:10px;color:var(--t-ink);font-weight:600;font-size:13px}
+.t-footer .f-org img{width:30px;height:30px}
+main .t-footer{border:1px solid var(--t-line);border-radius:12px;margin:8px 0 24px!important}
+
+@media(max-width:700px){main section,.section,.intro,.step,.panel{padding:20px 18px!important}.grid,.three{grid-template-columns:1fr!important}}
+@media print{.tb,.drawer,.backdrop{display:none!important}.shift{margin-left:0!important}.hero-band{print-color-adjust:exact;-webkit-print-color-adjust:exact}main section,.section,.step{break-inside:avoid}}
+</style>
+</head>
+<body class="drawer-open">
+<div class="tb"><div class="tb-left"><button type="button" class="tb-btn icon" id="tbDrawer" aria-label="Toggle contents" title="Toggle contents" aria-expanded="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button><a class="tb-brand" href="#"><span><b>T.I.M.E.</b><small>Triumphant Institute of Management Education</small></span></a><span class="tb-sep"></span><span class="tb-title">User Registration REST API</span></div><div class="tb-actions"><button type="button" class="tb-btn" id="tbPrint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span class="lbl">Print</span></button><button type="button" class="tb-btn" id="tbFull"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="lbl">Full screen</span></button></div></div><div class="backdrop"></div>
+<header class="hero-band shift"><div class="hero"><div class="eyebrow">Hands-on Java · Spring Boot · Maven</div><h1>Build a User Registration REST API</h1>
+<p>A guided, file-by-file walkthrough of the project you uploaded. Use the actual source code, understand each layer, run the application, and test every endpoint.</p></div></header>
+<div class="shell page shift">
+<aside class="drawer" aria-label="Contents"><b>Project roadmap</b><div class="progress"><span id="progressBar"></span></div><small id="progressText" class="muted">0 of 12 sections completed</small>
+<nav id="nav">
+<a href="#overview">Overview</a><a href="#setup">1 · Setup & run</a><a href="#structure">2 · Folder structure</a><a href="#main">3 · Main class</a><a href="#model">4 · Model</a><a href="#dto">5 · DTOs</a><a href="#config">6 · Configuration</a><a href="#exceptions">7 · Exceptions</a><a href="#service">8 · Service logic</a><a href="#controller">9 · Controller APIs</a><a href="#swagger">10 · Swagger</a><a href="#testing">11 · Test APIs</a><a href="#flow">12 · End-to-end flow</a><a href="#checklist">Completion checklist</a>
+</nav></aside>
+<main>
+<section class="intro" id="overview"><span class="tag">START HERE</span><h2>What are we building?</h2>
+<p>A REST API to register users and perform CRUD operations. The application stores users in a Java <b>ArrayList</b>—there is no database in this version.</p>
+<div class="grid"><div class="mini"><b>Technology</b>Java 21 · Spring Boot 3.5.7 · Maven</div><div class="mini"><b>API base path</b><span class="inlinecode">/api/users</span></div><div class="mini"><b>Storage</b>In-memory <span class="inlinecode">ArrayList&lt;User&gt;</span></div><div class="mini"><b>API documentation</b>Swagger UI / OpenAPI</div></div>
+<div class="callout warning"><b>Important limitation:</b> data is cleared when the application stops or restarts. This is a learning project, not production persistence or a complete authentication system. BCrypt hashes the password, and the response DTO excludes it.</div>
+</section>
+
+<section class="step" id="setup" data-step><div class="stephead"><div class="num">01</div><div><span class="tag">ENVIRONMENT</span><h2>Prepare and run the uploaded project</h2></div></div>
+<ol><li>Extract <b>stage-03-user-registration-AL.zip</b>.</li><li>Open the extracted project folder in VS Code or Eclipse. Open the folder that contains <span class="inlinecode">pom.xml</span>.</li><li>Check Java and Maven from the terminal:</li></ol>
+<div class="codebox"><div class="codebar"><span>Terminal · verify tools</span><button onclick="copyText('java -version\nmvn -version')">Copy</button></div><pre>java -version
+mvn -version</pre></div>
+<p>Use JDK 21. The uploaded <span class="inlinecode">pom.xml</span> already declares the required dependencies and versions; you do not need to regenerate the project from Spring Initializr.</p>
+<h3>Actual pom.xml from your ZIP</h3><div class="codebox"><div class="codebar"><span>pom.xml</span><button onclick="copySource('pom')">Copy actual file</button></div><pre id="code-pom"></pre></div>
+<h3>Download dependencies and compile</h3><div class="codebox"><div class="codebar"><span>Terminal · project root</span><button onclick="copyText('mvn clean install')">Copy</button></div><pre>mvn clean install</pre></div>
+<p>Wait for <b>BUILD SUCCESS</b>. Then start the application:</p><div class="codebox"><div class="codebar"><span>Terminal</span><button onclick="copyText('mvn spring-boot:run')">Copy</button></div><pre>mvn spring-boot:run</pre></div>
+<div class="callout">Expected: embedded Tomcat starts on port <b>8080</b>. Keep this terminal running while testing. Stop with <span class="inlinecode">Ctrl + C</span>.</div>
+</section>
+
+<section class="step" id="structure" data-step><div class="stephead"><div class="num">02</div><div><span class="tag">PROJECT ORGANIZATION</span><h2>Understand the folder structure</h2></div></div>
+<p>The ZIP already contains these packages and Java files. Do not recreate them if they are present—open and study each file in sequence.</p>
+<div class="tree">user-registration/
+├── pom.xml
+└── src/
+    └── main/java/com/training/userregistration/
+        ├── UserRegistrationApplication.java
+        ├── model/
+        │   └── User.java
+        ├── dto/
+        │   ├── RegisterRequest.java
+        │   ├── UpdateUserRequest.java
+        │   └── UserResponse.java
+        ├── service/
+        │   └── UserService.java
+        ├── controller/
+        │   └── UserController.java
+        ├── config/
+        │   ├── PasswordConfig.java
+        │   └── OpenApiConfig.java
+        └── exception/
+            ├── ResourceNotFoundException.java
+            ├── DuplicateEmailException.java
+            └── GlobalExceptionHandler.java</div>
+<div class="callout"><b>Package rule:</b> all these packages sit under <span class="inlinecode">com.training.userregistration</span>, the same base package as the main application class. Spring Boot component scanning can then discover the controller, service and configuration classes.</div>
+</section>
+
+<section class="step" id="main" data-step><div class="stephead"><div class="num">03</div><div><span class="tag">APPLICATION ENTRY POINT</span><h2>Main application class</h2></div></div>
+<p>Start with <span class="inlinecode">UserRegistrationApplication.java</span>. The <span class="inlinecode">@SpringBootApplication</span> annotation enables Spring Boot auto-configuration and component scanning, and marks the configuration entry point.</p><div class="codebox"><div class="codebar"><span>UserRegistrationApplication.java</span><button onclick="copySource('UserRegistrationApplication.java')">Copy actual file</button></div><pre id="code-UserRegistrationApplication.java"></pre></div>
+<p><b>Run checkpoint:</b> start the application once before adding or changing business code. Confirm it starts on port 8080, then stop it.</p></section>
+
+<section class="step" id="model" data-step><div class="stephead"><div class="num">04</div><div><span class="tag">DATA MODEL</span><h2>Create the User object</h2></div></div>
+<p><span class="inlinecode">User.java</span> is a plain Java class (POJO) representing one user in memory. It contains fields, constructors, getters and setters.</p><div class="codebox"><div class="codebar"><span>model/User.java</span><button onclick="copySource('User.java')">Copy actual file</button></div><pre id="code-User.java"></pre></div>
+<div class="callout"><b>Observe:</b> the password field stores a BCrypt hash, not the original password. The model is an in-memory object; it is not a database table or MongoDB document.</div></section>
+
+<section class="step" id="dto" data-step><div class="stephead"><div class="num">05</div><div><span class="tag">REQUEST & RESPONSE CONTRACTS</span><h2>Understand the DTO classes</h2></div></div>
+<p>DTO means Data Transfer Object. Request DTOs define what the client may send. The response DTO defines what the API returns.</p>
+<div class="grid"><div class="mini"><b>RegisterRequest</b>Accepts first name, last name, email, password and mobile number. Validation annotations reject invalid input.</div><div class="mini"><b>UpdateUserRequest</b>Accepts profile fields but not password. Profile update therefore cannot silently change a password.</div><div class="mini"><b>UserResponse</b>Java record used for API output. It intentionally contains no password field.</div><div class="mini"><b>@Valid</b>Triggers Jakarta Bean Validation when Spring binds a request body to a DTO.</div></div>
+<div class="codebox"><div class="codebar"><span>dto/RegisterRequest.java</span><button onclick="copySource('RegisterRequest.java')">Copy actual file</button></div><pre id="code-RegisterRequest.java"></pre></div>
+<div class="codebox"><div class="codebar"><span>dto/UpdateUserRequest.java</span><button onclick="copySource('UpdateUserRequest.java')">Copy actual file</button></div><pre id="code-UpdateUserRequest.java"></pre></div>
+<div class="codebox"><div class="codebar"><span>dto/UserResponse.java</span><button onclick="copySource('UserResponse.java')">Copy actual file</button></div><pre id="code-UserResponse.java"></pre></div>
+<div class="callout">For the registration request, <span class="inlinecode">@NotBlank</span> checks required text, <span class="inlinecode">@Email</span> checks email format, <span class="inlinecode">@Size</span> checks length, and <span class="inlinecode">@Pattern</span> checks the 10-digit mobile number.</div></section>
+
+<section class="step" id="config" data-step><div class="stephead"><div class="num">06</div><div><span class="tag">SPRING BEANS</span><h2>Configure password hashing and OpenAPI</h2></div></div>
+<h3>PasswordConfig.java</h3><p><span class="inlinecode">@Configuration</span> marks a configuration class. <span class="inlinecode">@Bean</span> registers the returned PasswordEncoder object in the Spring application context. The service receives it through constructor injection.</p><div class="codebox"><div class="codebar"><span>config/PasswordConfig.java</span><button onclick="copySource('PasswordConfig.java')">Copy actual file</button></div><pre id="code-PasswordConfig.java"></pre></div>
+<h3>OpenApiConfig.java</h3><p>Provides the API title, version and description shown in OpenAPI documentation.</p><div class="codebox"><div class="codebar"><span>config/OpenApiConfig.java</span><button onclick="copySource('OpenApiConfig.java')">Copy actual file</button></div><pre id="code-OpenApiConfig.java"></pre></div>
+<div class="callout"><b>Bean lifecycle at this stage:</b> Spring creates the PasswordEncoder bean while building the application context. It can then inject that managed bean into UserService. You do not manually instantiate PasswordEncoder inside the service.</div></section>
+
+<section class="step" id="exceptions" data-step><div class="stephead"><div class="num">07</div><div><span class="tag">ERROR HANDLING</span><h2>Create application exceptions</h2></div></div>
+<p>Custom exceptions express expected business failures. The global handler converts them into meaningful HTTP responses.</p>
+<div class="grid"><div class="mini"><b>ResourceNotFoundException</b>Used when a requested user ID does not exist. Mapped to HTTP 404.</div><div class="mini"><b>DuplicateEmailException</b>Used when an email is already registered. Mapped to HTTP 409.</div></div>
+<div class="codebox"><div class="codebar"><span>exception/ResourceNotFoundException.java</span><button onclick="copySource('ResourceNotFoundException.java')">Copy actual file</button></div><pre id="code-ResourceNotFoundException.java"></pre></div>
+<div class="codebox"><div class="codebar"><span>exception/DuplicateEmailException.java</span><button onclick="copySource('DuplicateEmailException.java')">Copy actual file</button></div><pre id="code-DuplicateEmailException.java"></pre></div>
+<div class="codebox"><div class="codebar"><span>exception/GlobalExceptionHandler.java</span><button onclick="copySource('GlobalExceptionHandler.java')">Copy actual file</button></div><pre id="code-GlobalExceptionHandler.java"></pre></div>
+<p><span class="inlinecode">@RestControllerAdvice</span> applies centralized exception handling across controllers. The handler returns structured error JSON for validation failures and custom exceptions.</p></section>
+
+<section class="step" id="service" data-step><div class="stephead"><div class="num">08</div><div><span class="tag">BUSINESS LOGIC</span><h2>Implement UserService</h2></div></div>
+<p>This is the core of the application. It manages the in-memory list, checks duplicate emails, hashes passwords, performs CRUD operations and converts model objects into response DTOs.</p>
+<div class="flow"><span>Controller</span><i>→</i><span>UserService</span><i>→</i><span>ArrayList</span></div>
+<div class="grid"><div class="mini"><b>register()</b>Normalize email → check duplicate → hash password → create User → add to list → return response.</div><div class="mini"><b>getAllUsers()</b>Stream over the list → map each User to UserResponse → return list.</div><div class="mini"><b>getUserById()</b>Find matching ID → throw 404 exception if absent → map to response.</div><div class="mini"><b>updateUser()</b>Find user → check email collision → update profile fields → return response.</div><div class="mini"><b>deleteUser()</b>Find user → remove it from ArrayList.</div><div class="mini"><b>toResponse()</b>Copies public profile data while excluding password.</div></div>
+<div class="codebox"><div class="codebar"><span>service/UserService.java · complete actual implementation</span><button onclick="copySource('UserService.java')">Copy actual file</button></div><pre id="code-UserService.java"></pre></div>
+<h3>Java concepts to identify in this file</h3>
+<ul><li><span class="inlinecode">new ArrayList&lt;&gt;()</span> — in-memory collection.</li><li><span class="inlinecode">stream()</span>, <span class="inlinecode">anyMatch()</span>, <span class="inlinecode">filter()</span>, <span class="inlinecode">findFirst()</span> — Stream API operations.</li><li><span class="inlinecode">orElseThrow()</span> — throws an exception when no matching user exists.</li><li><span class="inlinecode">this::toResponse</span> — method reference.</li><li>Constructor injection — Spring supplies the PasswordEncoder bean.</li></ul>
+<div class="callout warning"><b>Teaching note:</b> this ArrayList is not a thread-safe, durable production data store. It is suitable for understanding the Controller → Service → collection flow before introducing a repository and database.</div></section>
+
+<section class="step" id="controller" data-step><div class="stephead"><div class="num">09</div><div><span class="tag">REST API LAYER</span><h2>Create UserController</h2></div></div>
+<p>The controller maps HTTP requests to service methods. It should not contain the business rules for duplicate checking or list manipulation.</p>
+<div class="codebox"><div class="codebar"><span>controller/UserController.java</span><button onclick="copySource('UserController.java')">Copy actual file</button></div><pre id="code-UserController.java"></pre></div>
+<div class="grid"><div class="mini"><b>@RestController</b>Marks this class as a REST controller; return values are written as response data.</div><div class="mini"><b>@RequestMapping</b>Sets the common route prefix <span class="inlinecode">/api/users</span>.</div><div class="mini"><b>@RequestBody</b>Binds incoming JSON to a Java DTO.</div><div class="mini"><b>@PathVariable</b>Reads the ID from the URL.</div><div class="mini"><b>@PostMapping / @GetMapping</b>Maps HTTP POST and GET requests.</div><div class="mini"><b>ResponseEntity</b>Controls the HTTP status and response body.</div></div>
+</section>
+
+<section class="step" id="swagger" data-step><div class="stephead"><div class="num">10</div><div><span class="tag">API DOCUMENTATION</span><h2>Open Swagger UI</h2></div></div>
+<p>With the application running, open:</p><p><a href="http://localhost:8080/swagger-ui/index.html" target="_blank">http://localhost:8080/swagger-ui/index.html</a></p>
+<p>OpenAPI JSON is available at <a href="http://localhost:8080/v3/api-docs" target="_blank">http://localhost:8080/v3/api-docs</a>.</p>
+<p>Swagger lists the five endpoints and lets you execute requests from the browser. Click an endpoint, choose <b>Try it out</b>, enter the request body or ID, and click <b>Execute</b>.</p></section>
+
+<section class="step" id="testing" data-step><div class="stephead"><div class="num">11</div><div><span class="tag">VERIFY THE APPLICATION</span><h2>Test the APIs in this order</h2></div></div>
+<p>Use Swagger UI or Postman. Start with registration, then use the generated ID for read, update and delete tests.</p>
+<details class="api" open><summary><span class="method">POST</span> /api/users/register · Register a user</summary><div><p>Expected status: <b>201 Created</b>.</p><pre>{
+  "firstName": "Arun",
+  "lastName": "Kumar",
+  "email": "arun@example.com",
+  "password": "StrongPass123",
+  "mobileNumber": "9876543210"
+}</pre><p>Expected response (password is not returned):</p><pre>{
+  "id": 1,
+  "firstName": "Arun",
+  "lastName": "Kumar",
+  "email": "arun@example.com",
+  "mobileNumber": "9876543210"
+}</pre></div></details>
+<details class="api"><summary><span class="method">GET</span> /api/users · Get all users</summary><div><p>Expected status: <b>200 OK</b>. Returns an array of UserResponse objects.</p></div></details>
+<details class="api"><summary><span class="method">GET</span> /api/users/1 · Get user by ID</summary><div><p>Expected status: <b>200 OK</b> if ID 1 exists; otherwise <b>404 Not Found</b>.</p></div></details>
+<details class="api"><summary><span class="method">PUT</span> /api/users/1 · Update profile</summary><div><p>Expected status: <b>200 OK</b>. Password is intentionally absent from this update DTO.</p><pre>{
+  "firstName": "Arun Raj",
+  "lastName": "Kumar",
+  "email": "arun@example.com",
+  "mobileNumber": "9876543210"
+}</pre></div></details>
+<details class="api"><summary><span class="method" style="background:#fff0ef;color:#b23b35">DELETE</span> /api/users/1 · Delete user</summary><div><p>Expected status: <b>204 No Content</b>. Then repeat GET /api/users/1 and expect <b>404 Not Found</b>.</p></div></details>
+<h3>Negative test cases</h3><div class="grid"><div class="mini">Register the same email twice → <b>409 Conflict</b></div><div class="mini">Invalid email format → <b>400 Bad Request</b></div><div class="mini">Missing first name → <b>400 Bad Request</b></div><div class="mini">Mobile number not exactly 10 digits → <b>400 Bad Request</b></div><div class="mini">Password shorter than 8 characters → <b>400 Bad Request</b></div><div class="mini">Get/update/delete unknown ID → <b>404 Not Found</b></div></div>
+<div class="callout warning">Because the data is held in memory, register users again after restarting the application. IDs also restart from 1.</div></section>
+
+<section class="step" id="flow" data-step><div class="stephead"><div class="num">12</div><div><span class="tag">PUT IT ALL TOGETHER</span><h2>End-to-end Spring Boot request flow</h2></div></div>
+<p>For a registration request, the path through the application is:</p>
+<div class="flow"><span>Postman / Swagger</span><i>→</i><span>HTTP JSON</span><i>→</i><span>Controller</span><i>→</i><span>DTO validation</span><i>→</i><span>Service</span><i>→</i><span>Model</span><i>→</i><span>ArrayList</span></div>
+<p>The response travels back from the service to the controller and then to the client. The service maps the User model to UserResponse, so the password is not exposed.</p>
+<h3>Where do the supporting classes participate?</h3>
+<div class="grid"><div class="mini"><b>DTO</b>At the API boundary: JSON ↔ Java request/response objects.</div><div class="mini"><b>Config / Bean</b>PasswordConfig creates a PasswordEncoder bean used by the service.</div><div class="mini"><b>Exception handler</b>GlobalExceptionHandler intercepts exceptions and builds HTTP error responses.</div><div class="mini"><b>Model</b>Represents the user object held by the service's collection.</div></div>
+<div class="callout">There is no Repository layer or database in this project. The service talks directly to the ArrayList. In a later database version, a Repository layer will sit between the service and persistent storage.</div></section>
+
+<section class="panel" id="checklist"><span class="tag">SELF-PACED PROGRESS</span><h2>Project completion checklist</h2><p class="muted">Tick each item after you have completed and verified it. Progress is saved in this page while it remains open.</p>
+<div id="checks"></div></section>
+<section class="panel"><h2>Important scope note</h2><p>This guide is grounded in the source files inside your uploaded ZIP. It includes the actual Java files and pom.xml rather than substituting a newly generated implementation. The separate written notes you uploaded describe the same project at a high level; where the ZIP contains the definitive source, the code shown here follows the ZIP.</p><p class="muted">Next milestone: replace the ArrayList with Spring Data MongoDB, adding a repository and database configuration while retaining the overall controller → service → repository flow.</p></section>
+</main></div>
+<footer class="t-footer shift"><div class="f-org">Triumphant Institute of Management Education Pvt. Ltd.</div><div>Spring Boot User Registration · ArrayList edition · Interactive teaching guide · © 2026 T.I.M.E.</div></footer>
+<script>
+const project = {"java": {"com/training/userregistration/UserRegistrationApplication.java": "package com.training.userregistration;\n\nimport org.springframework.boot.SpringApplication;\nimport org.springframework.boot.autoconfigure.SpringBootApplication;\n\n@SpringBootApplication\npublic class UserRegistrationApplication {\n\n    public static void main(String[] args) {\n        SpringApplication.run(UserRegistrationApplication.class, args);\n    }\n}\n", "com/training/userregistration/dto/UpdateUserRequest.java": "package com.training.userregistration.dto;\n\nimport jakarta.validation.constraints.Email;\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.Pattern;\nimport jakarta.validation.constraints.Size;\n\npublic class UpdateUserRequest {\n\n    @NotBlank(message = \"First name is required\")\n    @Size(max = 50)\n    private String firstName;\n\n    @NotBlank(message = \"Last name is required\")\n    @Size(max = 50)\n    private String lastName;\n\n    @NotBlank(message = \"Email is required\")\n    @Email(message = \"Enter a valid email address\")\n    private String email;\n\n    @NotBlank(message = \"Mobile number is required\")\n    @Pattern(regexp = \"^[0-9]{10}$\", message = \"Mobile number must contain exactly 10 digits\")\n    private String mobileNumber;\n\n    public String getFirstName() { return firstName; }\n    public void setFirstName(String firstName) { this.firstName = firstName; }\n\n    public String getLastName() { return lastName; }\n    public void setLastName(String lastName) { this.lastName = lastName; }\n\n    public String getEmail() { return email; }\n    public void setEmail(String email) { this.email = email; }\n\n    public String getMobileNumber() { return mobileNumber; }\n    public void setMobileNumber(String mobileNumber) { this.mobileNumber = mobileNumber; }\n}\n", "com/training/userregistration/dto/UserResponse.java": "package com.training.userregistration.dto;\n\npublic record UserResponse(\n        Integer id,\n        String firstName,\n        String lastName,\n        String email,\n        String mobileNumber\n) {\n}\n", "com/training/userregistration/dto/RegisterRequest.java": "package com.training.userregistration.dto;\n\nimport jakarta.validation.constraints.Email;\nimport jakarta.validation.constraints.NotBlank;\nimport jakarta.validation.constraints.Pattern;\nimport jakarta.validation.constraints.Size;\n\npublic class RegisterRequest {\n\n    @NotBlank(message = \"First name is required\")\n    @Size(max = 50, message = \"First name cannot exceed 50 characters\")\n    private String firstName;\n\n    @NotBlank(message = \"Last name is required\")\n    @Size(max = 50, message = \"Last name cannot exceed 50 characters\")\n    private String lastName;\n\n    @NotBlank(message = \"Email is required\")\n    @Email(message = \"Enter a valid email address\")\n    private String email;\n\n    @NotBlank(message = \"Password is required\")\n    @Size(min = 8, max = 72, message = \"Password must be between 8 and 72 characters\")\n    private String password;\n\n    @NotBlank(message = \"Mobile number is required\")\n    @Pattern(regexp = \"^[0-9]{10}$\", message = \"Mobile number must contain exactly 10 digits\")\n    private String mobileNumber;\n\n    public String getFirstName() { return firstName; }\n    public void setFirstName(String firstName) { this.firstName = firstName; }\n\n    public String getLastName() { return lastName; }\n    public void setLastName(String lastName) { this.lastName = lastName; }\n\n    public String getEmail() { return email; }\n    public void setEmail(String email) { this.email = email; }\n\n    public String getPassword() { return password; }\n    public void setPassword(String password) { this.password = password; }\n\n    public String getMobileNumber() { return mobileNumber; }\n    public void setMobileNumber(String mobileNumber) { this.mobileNumber = mobileNumber; }\n}\n", "com/training/userregistration/config/OpenApiConfig.java": "package com.training.userregistration.config;\n\nimport io.swagger.v3.oas.annotations.OpenAPIDefinition;\nimport io.swagger.v3.oas.annotations.info.Info;\nimport org.springframework.context.annotation.Configuration;\n\n@Configuration\n@OpenAPIDefinition(info = @Info(\n        title = \"User Registration API\",\n        version = \"1.0\",\n        description = \"Beginner Spring Boot user registration and CRUD API\"\n))\npublic class OpenApiConfig {\n}\n", "com/training/userregistration/config/PasswordConfig.java": "package com.training.userregistration.config;\n\nimport org.springframework.context.annotation.Bean;\nimport org.springframework.context.annotation.Configuration;\nimport org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;\nimport org.springframework.security.crypto.password.PasswordEncoder;\n\n@Configuration\npublic class PasswordConfig {\n\n    @Bean\n    public PasswordEncoder passwordEncoder() {\n        return new BCryptPasswordEncoder();\n    }\n}\n", "com/training/userregistration/controller/UserController.java": "package com.training.userregistration.controller;\n\nimport com.training.userregistration.dto.RegisterRequest;\nimport com.training.userregistration.dto.UpdateUserRequest;\nimport com.training.userregistration.dto.UserResponse;\nimport com.training.userregistration.service.UserService;\nimport io.swagger.v3.oas.annotations.Operation;\nimport jakarta.validation.Valid;\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.annotation.*;\n\nimport java.util.List;\n\n@RestController\n@RequestMapping(\"/api/users\")\npublic class UserController {\n\n    private final UserService userService;\n\n    public UserController(UserService userService) {\n        this.userService = userService;\n    }\n\n    @Operation(summary = \"Register a new user\")\n    @PostMapping(\"/register\")\n    public ResponseEntity<UserResponse> register(@Valid @RequestBody RegisterRequest request) {\n        return ResponseEntity.status(HttpStatus.CREATED)\n                .body(userService.register(request));\n    }\n\n    @Operation(summary = \"Get all registered users\")\n    @GetMapping\n    public ResponseEntity<List<UserResponse>> getAllUsers() {\n        return ResponseEntity.ok(userService.getAllUsers());\n    }\n\n    @Operation(summary = \"Get a user by ID\")\n    @GetMapping(\"/{id}\")\n    public ResponseEntity<UserResponse> getUserById(@PathVariable Integer id) {\n        return ResponseEntity.ok(userService.getUserById(id));\n    }\n\n    @Operation(summary = \"Update user details\")\n    @PutMapping(\"/{id}\")\n    public ResponseEntity<UserResponse> updateUser(\n            @PathVariable Integer id,\n            @Valid @RequestBody UpdateUserRequest request) {\n        return ResponseEntity.ok(userService.updateUser(id, request));\n    }\n\n    @Operation(summary = \"Delete a user\")\n    @DeleteMapping(\"/{id}\")\n    public ResponseEntity<Void> deleteUser(@PathVariable Integer id) {\n        userService.deleteUser(id);\n        return ResponseEntity.noContent().build();\n    }\n}\n", "com/training/userregistration/model/User.java": "package com.training.userregistration.model;\n\npublic class User {\n\n    private Integer id;\n    private String firstName;\n    private String lastName;\n    private String email;\n\n    // Store a BCrypt hash, never the original password.\n    private String password;\n\n    private String mobileNumber;\n\n    public User() {\n    }\n\n    public User(Integer id, String firstName, String lastName,\n                String email, String password, String mobileNumber) {\n        this.id = id;\n        this.firstName = firstName;\n        this.lastName = lastName;\n        this.email = email;\n        this.password = password;\n        this.mobileNumber = mobileNumber;\n    }\n\n    public Integer getId() { return id; }\n    public void setId(Integer id) { this.id = id; }\n\n    public String getFirstName() { return firstName; }\n    public void setFirstName(String firstName) { this.firstName = firstName; }\n\n    public String getLastName() { return lastName; }\n    public void setLastName(String lastName) { this.lastName = lastName; }\n\n    public String getEmail() { return email; }\n    public void setEmail(String email) { this.email = email; }\n\n    public String getPassword() { return password; }\n    public void setPassword(String password) { this.password = password; }\n\n    public String getMobileNumber() { return mobileNumber; }\n    public void setMobileNumber(String mobileNumber) { this.mobileNumber = mobileNumber; }\n}\n", "com/training/userregistration/service/UserService.java": "package com.training.userregistration.service;\n\nimport com.training.userregistration.dto.RegisterRequest;\nimport com.training.userregistration.dto.UpdateUserRequest;\nimport com.training.userregistration.dto.UserResponse;\nimport com.training.userregistration.exception.DuplicateEmailException;\nimport com.training.userregistration.exception.ResourceNotFoundException;\nimport com.training.userregistration.model.User;\nimport org.springframework.security.crypto.password.PasswordEncoder;\nimport org.springframework.stereotype.Service;\n\nimport java.util.ArrayList;\nimport java.util.List;\nimport java.util.Locale;\n\n@Service\npublic class UserService {\n\n    // Temporary in-memory storage. Data is lost when the application stops.\n    private final List<User> users = new ArrayList<>();\n\n    private final PasswordEncoder passwordEncoder;\n    private int nextId = 1;\n\n    public UserService(PasswordEncoder passwordEncoder) {\n        this.passwordEncoder = passwordEncoder;\n    }\n\n    public UserResponse register(RegisterRequest request) {\n        String email = normalizeEmail(request.getEmail());\n\n        boolean emailExists = users.stream()\n                .anyMatch(user -> user.getEmail().equalsIgnoreCase(email));\n\n        if (emailExists) {\n            throw new DuplicateEmailException(\"An account with this email already exists\");\n        }\n\n        User user = new User(\n                nextId++,\n                request.getFirstName().trim(),\n                request.getLastName().trim(),\n                email,\n                passwordEncoder.encode(request.getPassword()),\n                request.getMobileNumber()\n        );\n\n        users.add(user);\n        return toResponse(user);\n    }\n\n    public List<UserResponse> getAllUsers() {\n        return users.stream()\n                .map(this::toResponse)\n                .toList();\n    }\n\n    public UserResponse getUserById(Integer id) {\n        return toResponse(findUser(id));\n    }\n\n    public UserResponse updateUser(Integer id, UpdateUserRequest request) {\n        User user = findUser(id);\n        String email = normalizeEmail(request.getEmail());\n\n        boolean emailUsedByAnotherUser = users.stream()\n                .anyMatch(existing -> existing.getEmail().equalsIgnoreCase(email)\n                        && !existing.getId().equals(id));\n\n        if (emailUsedByAnotherUser) {\n            throw new DuplicateEmailException(\"That email is already used by another user\");\n        }\n\n        user.setFirstName(request.getFirstName().trim());\n        user.setLastName(request.getLastName().trim());\n        user.setEmail(email);\n        user.setMobileNumber(request.getMobileNumber());\n\n        return toResponse(user);\n    }\n\n    public void deleteUser(Integer id) {\n        User user = findUser(id);\n        users.remove(user);\n    }\n\n    private User findUser(Integer id) {\n        return users.stream()\n                .filter(user -> user.getId().equals(id))\n                .findFirst()\n                .orElseThrow(() -> new ResourceNotFoundException(\"User not found with id: \" + id));\n    }\n\n    private String normalizeEmail(String email) {\n        return email.trim().toLowerCase(Locale.ROOT);\n    }\n\n    private UserResponse toResponse(User user) {\n        // Password is intentionally excluded from all API responses.\n        return new UserResponse(\n                user.getId(),\n                user.getFirstName(),\n                user.getLastName(),\n                user.getEmail(),\n                user.getMobileNumber()\n        );\n    }\n}\n", "com/training/userregistration/exception/ResourceNotFoundException.java": "package com.training.userregistration.exception;\n\npublic class ResourceNotFoundException extends RuntimeException {\n    public ResourceNotFoundException(String message) {\n        super(message);\n    }\n}\n", "com/training/userregistration/exception/GlobalExceptionHandler.java": "package com.training.userregistration.exception;\n\nimport org.springframework.http.HttpStatus;\nimport org.springframework.http.ResponseEntity;\nimport org.springframework.web.bind.MethodArgumentNotValidException;\nimport org.springframework.web.bind.annotation.ExceptionHandler;\nimport org.springframework.web.bind.annotation.RestControllerAdvice;\n\nimport java.time.LocalDateTime;\nimport java.util.LinkedHashMap;\nimport java.util.Map;\n\n@RestControllerAdvice\npublic class GlobalExceptionHandler {\n\n    @ExceptionHandler(ResourceNotFoundException.class)\n    public ResponseEntity<Map<String, Object>> handleNotFound(ResourceNotFoundException ex) {\n        return buildError(HttpStatus.NOT_FOUND, ex.getMessage());\n    }\n\n    @ExceptionHandler(DuplicateEmailException.class)\n    public ResponseEntity<Map<String, Object>> handleDuplicate(DuplicateEmailException ex) {\n        return buildError(HttpStatus.CONFLICT, ex.getMessage());\n    }\n\n    @ExceptionHandler(MethodArgumentNotValidException.class)\n    public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException ex) {\n        Map<String, String> details = new LinkedHashMap<>();\n        ex.getBindingResult().getFieldErrors().forEach(error ->\n                details.putIfAbsent(error.getField(), error.getDefaultMessage()));\n\n        Map<String, Object> body = new LinkedHashMap<>();\n        body.put(\"timestamp\", LocalDateTime.now());\n        body.put(\"status\", HttpStatus.BAD_REQUEST.value());\n        body.put(\"error\", \"Validation failed\");\n        body.put(\"details\", details);\n\n        return ResponseEntity.badRequest().body(body);\n    }\n\n    private ResponseEntity<Map<String, Object>> buildError(HttpStatus status, String message) {\n        Map<String, Object> body = new LinkedHashMap<>();\n        body.put(\"timestamp\", LocalDateTime.now());\n        body.put(\"status\", status.value());\n        body.put(\"error\", message);\n        return ResponseEntity.status(status).body(body);\n    }\n}\n", "com/training/userregistration/exception/DuplicateEmailException.java": "package com.training.userregistration.exception;\n\npublic class DuplicateEmailException extends RuntimeException {\n    public DuplicateEmailException(String message) {\n        super(message);\n    }\n}\n"}, "pom": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<project xmlns=\"http://maven.apache.org/POM/4.0.0\"\n         xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\"\n         xsi:schemaLocation=\"http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd\">\n    <modelVersion>4.0.0<\/modelVersion>\n\n    <parent>\n        <groupId>org.springframework.boot<\/groupId>\n        <artifactId>spring-boot-starter-parent<\/artifactId>\n        <version>3.5.7<\/version>\n        <relativePath/>\n    <\/parent>\n\n    <groupId>com.training<\/groupId>\n    <artifactId>user-registration<\/artifactId>\n    <version>0.0.1-SNAPSHOT<\/version>\n    <name>user-registration<\/name>\n    <description>Spring Boot User Registration API using ArrayList<\/description>\n\n    <properties>\n        <java.version>21<\/java.version>\n    <\/properties>\n\n    <dependencies>\n        <dependency>\n            <groupId>org.springframework.boot<\/groupId>\n            <artifactId>spring-boot-starter-web<\/artifactId>\n        <\/dependency>\n        <dependency>\n            <groupId>org.springframework.boot<\/groupId>\n            <artifactId>spring-boot-starter-validation<\/artifactId>\n        <\/dependency>\n        <dependency>\n            <groupId>org.springframework.security<\/groupId>\n            <artifactId>spring-security-crypto<\/artifactId>\n        <\/dependency>\n        <dependency>\n            <groupId>org.springdoc<\/groupId>\n            <artifactId>springdoc-openapi-starter-webmvc-ui<\/artifactId>\n            <version>2.8.9<\/version>\n        <\/dependency>\n        <dependency>\n            <groupId>org.springframework.boot<\/groupId>\n            <artifactId>spring-boot-starter-test<\/artifactId>\n            <scope>test<\/scope>\n        <\/dependency>\n    <\/dependencies>\n\n    <build>\n        <plugins>\n            <plugin>\n                <groupId>org.springframework.boot<\/groupId>\n                <artifactId>spring-boot-maven-plugin<\/artifactId>\n            <\/plugin>\n        <\/plugins>\n    <\/build>\n<\/project>\n"};
+const allSources = {...project.java, pom: project.pom};
+function showCode(){
+ for(const [path,code] of Object.entries(allSources)){
+  const key=path==='pom'?'pom':path.split('/').pop();
+  const el=document.getElementById('code-'+key);
+  if(el) el.textContent=code.trim();
+ }
+}
+function copyText(t){navigator.clipboard.writeText(t).then(()=>alert('Copied to clipboard'))}
+function copySource(key){const code=allSources[key];if(!code){alert('Source not found');return}navigator.clipboard.writeText(code).then(()=>alert(key+' copied'))}
+const checklist=[
+'Project extracted and opened in the IDE',
+'Java 21 and Maven versions verified',
+'mvn clean install completed successfully',
+'Application starts on port 8080',
+'All packages and Java classes understood',
+'Model and three DTOs reviewed',
+'PasswordEncoder bean and OpenAPI config understood',
+'Custom exceptions and global handler reviewed',
+'UserService CRUD logic understood',
+'UserController routes understood',
+'Swagger UI opened and all five APIs tested',
+'Validation, duplicate email and not-found cases tested'
+];
+const checks=document.getElementById('checks');
+checklist.forEach((item,i)=>{const row=document.createElement('div');row.className='check';row.innerHTML=`<input type="checkbox" id="c${i}" checked><label for="c${i}">${item}</label>`;checks.appendChild(row)});
+function updateProgress(){const done=[...checks.querySelectorAll('input:checked')].length;document.getElementById('progressBar').style.width=(done/checklist.length*100)+'%';document.getElementById('progressText').textContent=`${done} of ${checklist.length} tasks completed`}
+checks.addEventListener('change',updateProgress);
+updateProgress();
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+showCode();
+</script>
+<script>
+(()=>{const b=document.body,t=document.getElementById('tbDrawer'),bd=document.querySelector('.backdrop'),mq=matchMedia('(max-width:1023px)');
+const set=o=>{b.classList.toggle('drawer-open',o);t.setAttribute('aria-expanded',String(o))};
+set(!mq.matches);
+t.addEventListener('click',()=>set(!b.classList.contains('drawer-open')));
+bd.addEventListener('click',()=>set(false));
+mq.addEventListener('change',e=>set(!e.matches));
+document.querySelectorAll('.drawer a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{if(mq.matches)set(false)}));
+const fs=document.getElementById('tbFull');
+fs.addEventListener('click',async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){}});
+document.addEventListener('fullscreenchange',()=>{fs.querySelector('.lbl').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+document.getElementById('tbPrint').addEventListener('click',()=>window.print());
+})();
+</script>
+</body></html>
