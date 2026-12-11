@@ -1,0 +1,182 @@
+﻿=== Running SelfCheck ===
+PASS | 01. Money.of("10.005") == ₹10.01
+PASS | 02. Money.of(10).minus(Money.of(20)) throws IllegalArgumentException
+PASS | 03. Non-TN plate rejected with IllegalArgumentException
+PASS | 04. Bike 1 km 3 min equals minimum fare ₹25.00
+PASS | 05. Worked Example 1 total equals ₹238.88
+PASS | 06. Worked Example 2 total equals ₹178.00
+PASS | 07. Surge peak + hotspot + 4 open + 2 captains == 1.8
+PASS | 08. Surge 0 free captains at 3 PM == 1.5
+PASS | 09. Booking with an active ride throws ActiveRideExistsException
+PASS | 10. 4 passengers on Auto throws InvalidBookingException
+PASS | 11. start() while CAPTAIN_ASSIGNED throws InvalidRideStatusException
+PASS | 12. Cancelling IN_PROGRESS ride throws InvalidRideStatusException
+PASS | 14. Changing destination twice throws InvalidRideStatusException
+PASS | 19. Captain on a ride calling goOffline() throws CaptainBusyException
+PASS | 16. Wallet ₹50 for ₹238.88 throws InsufficientWalletBalanceException & keeps ₹50
+PASS | 17. Paying COMPLETED ride again throws InvalidRideStatusException
+PASS | 13. Third wrong OTP auto-cancels with OTP_FAILED and ₹0 fee
+PASS | 15. Customer cancels within 2 min has ₹0 fee
+PASS | 18. Captain with ₹540 dues is ineligible for cash ride
+PASS | 20. Rating a cancelled ride throws InvalidRideStatusException
+PASS | 21. SmsNotifier.handles(RIDE_STARTED) is false
+PASS | 22. Another customer requesting OTP throws IllegalArgumentException
+PASS | 23. getRideHistory() is unmodifiable
+PASS | 24. Money.of(20).equals(Money.of("20.00")) is true
+PASS | 25. EarningsService.isBalanced() is true
+PASS | 26. Worked Example 3 cash split & dues (₹62.38) exact to paisa
+PASS | 27. Location equals() compares coordinates regardless of name
+
+Summary: 27 PASSED, 0 FAILED (Total: 27)
+
+=== Running ChennaiRideApp ===
+
+=====================================================================
+CHENNAI RIDE APP — SIMULATED DAY (Start: 08:30 am)
+=====================================================================
+Seeded 4 customers and 10 captains.
+
+
+=====================================================================
+1. FARE ESTIMATES: Egmore -> Tambaram at 09:10 am (Peak Hour)
+=====================================================================
+  Bike         | 24.00 km | 52 min | Surge 1.4x | Est. Fare ₹236.64
+  Auto         | 24.00 km | 66 min | Surge 1.4x | Est. Fare ₹521.79
+  Cab Economy  | 24.00 km | 45 min | Surge 1.4x | Est. Fare ₹666.57
+  Cab Premium  | 24.00 km | 45 min | Surge 1.9x | Est. Fare ₹1,296.61
+
+=====================================================================
+2. HAPPY PATH: Cab Economy Egmore -> Tambaram (Wallet)
+=====================================================================
+Offer Log:
+  Offered to Vikram S (0.00 km away, ETA 1 min) -> ACCEPTED
+Timeline for RIDE-5001
+  09:10 | Requested - Requested Cab Economy from Egmore to Tambaram (Surge 1.4x)
+  09:10 | Captain Assigned - Assigned Capt. Vikram S (TN-02-HJ-3003)
+  09:12 | Captain Arrived - Captain arrived at Egmore
+  09:14 | In Progress - OTP verified, trip started toward Tambaram
+  09:59 | In Progress - Arrived at destination Tambaram (actual distance 24.00 km)
+  09:59 | Completed - Ride completed & paid ₹666.57 via WALLET
+Receipt:
+  Distance / Duration : 24.00 km, 45 min (Surge 1.4x)
+  Base+Km+Time        : ₹453.45
+  Waiting Charge      : ₹0.00
+  Surge Charge        : ₹181.38
+  Night Charge (20%)  : ₹0.00
+  Trip Fare           : ₹634.83
+  Subtotal            : ₹634.83
+  GST (5%)            : ₹31.74
+  TOTAL PAYABLE       : ₹666.57
+
+=====================================================================
+3. CAPTAIN REJECTIONS: Long trip rejected by short-trip captain at 10:15 am
+=====================================================================
+Offer Log (Chennai Central is a hotspot during peak):
+  Offered to Aravind P (0.00 km away) -> REJECTED (trip 20.73 km > max 10 km)
+  Offered to Vikram S (1.50 km away, ETA 3 min) -> ACCEPTED
+Completed by Vikram S. Paid: ₹643.43
+
+=====================================================================
+4. LATE CANCELLATION: Customer cancels 4 min after assignment at 12:00 pm
+=====================================================================
+Cancelled RIDE-5003 with late-cancel fee ₹30.00
+Karthik outstanding fees: [Late cancellation fee (RIDE-5003) (₹30.00 -> Capt. Kumar M)]
+Next ride receipt includes carried-forward fee:
+  Distance / Duration : 4.17 km, 15 min (Surge 1.0x)
+  Base+Km+Time        : ₹85.85
+  Waiting Charge      : ₹0.00
+  Surge Charge        : ₹0.00
+  Night Charge (20%)  : ₹0.00
+  Trip Fare           : ₹85.85
+  Previous Fees       : ₹30.00
+  Subtotal            : ₹115.85
+  GST (5%)            : ₹5.79
+  TOTAL PAYABLE       : ₹121.64
+
+=====================================================================
+5. CUSTOMER NO-SHOW: Captain waits 5 min and cancels at 01:30 pm
+=====================================================================
+Cancelled RIDE-5005 as NO_SHOW. Outstanding fees on Sneha: [Customer no-show fee (RIDE-5005) (₹25.00 -> Capt. Surya V)]
+
+=====================================================================
+6. OTP VERIFICATION & AUTO-CANCEL AT 02:30 pm
+=====================================================================
+  Attempt 1 blocked: Invalid OTP entered
+  Attempt 2 blocked: Invalid OTP entered
+  3rd attempt succeeded! Ride completed with previous no-show fee paid: ₹70.18
+  Auto-cancel test attempt 1: Invalid OTP entered
+  Auto-cancel test attempt 2: Invalid OTP entered
+  Auto-cancel test attempt 3: Wrong OTP 3 times - ride auto-cancelled
+  Final status of RIDE-5007: CANCELLED (OTP_FAILED), fee: ₹0.00
+
+=====================================================================
+7. CHANGE DESTINATION & END EARLY AT 03:30 pm
+=====================================================================
+  Change-dest ride actual distance: 8.80 km, Total: ₹304.53
+  End-early ride stopped at Adyar Signal (5.33 km), Total: ₹208.43
+
+=====================================================================
+8. UPI BANK OUTAGE & RETRY AT 05:15 pm
+=====================================================================
+  First payment attempt status: FAILED, Ride status: PAYMENT_PENDING
+  Blocked new booking as expected: Customer Karthik Raj has pending payment on RIDE-5010
+  Retry with Cash status: SUCCESS, Ride status: COMPLETED
+
+=====================================================================
+9. CASH DUES LIMIT (> ₹500 BLOCK) AT 06:30 pm
+=====================================================================
+  Before crossing ₹500 -> assigned Bala G (opening dues: ₹465.00)
+  After cash ride, Bala G dues increased to ₹525.25 (blockedForCash=true)
+  Next cash ride offer log:
+  Skipped Bala G (CAP-2007): blocked for cash rides (owes ₹525.25)
+  Offered to Aravind P (0.00 km away) -> REJECTED (trip 25.49 km > max 10 km)
+  Offered to Vikram S (1.50 km away, ETA 3 min) -> ACCEPTED
+
+=====================================================================
+10. NIGHT RIDE AT 11:15 pm WITH FIRSTRIDE COUPON
+=====================================================================
+Night Ride Receipt:
+  Distance / Duration : 15.67 km, 32 min (Surge 1.0x)
+  Base+Km+Time        : ₹229.38
+  Waiting Charge      : ₹0.00
+  Surge Charge        : ₹0.00
+  Night Charge (20%)  : ₹45.88
+  Trip Fare           : ₹275.26
+  Coupon (FIRSTRIDE) : -₹50.00
+  Subtotal            : ₹225.26
+  GST (5%)            : ₹11.26
+  TOTAL PAYABLE       : ₹236.52
+
+=====================================================================
+11. RATINGS, LEADERBOARD & FLAGGED CAPTAINS
+=====================================================================
+Captain Leaderboard:
+  Mani K         | Avg 5.00 (0 ratings) | Acceptance 0.0%
+  Murugan S      | Avg 5.00 (0 ratings) | Acceptance 0.0%
+  Aravind P      | Avg 5.00 (0 ratings) | Acceptance 0.0%
+  Bala G         | Avg 4.83 (6 ratings) | Acceptance 100.0%
+  Vikram S       | Avg 4.75 (4 ratings) | Acceptance 100.0%
+  Kumar M        | Avg 4.50 (2 ratings) | Acceptance 100.0%
+  Prakash R      | Avg 4.50 (2 ratings) | Acceptance 100.0%
+  Ramesh T       | Avg 4.00 (6 ratings) | Acceptance 0.0%
+  Surya V        | Avg 4.00 (1 ratings) | Acceptance 100.0%
+  Deepak N       | Avg 3.00 (5 ratings) | Acceptance 0.0%
+Flagged Captains (avg < 4.0 with >= 5 ratings):
+  [FLAGGED] Deepak N (CAP-2010) - Avg 3.00 (5 ratings)
+
+=====================================================================
+12. END-OF-DAY EARNINGS REPORT
+=====================================================================
+  Vikram S       | Rides:  4 | Ride Earn: ₹1,719.99 | Fee Earn:    ₹0.00 | Total Earn: ₹1,719.99 | Cash:   ₹947.49 | Digital: ₹1,310.00
+  Kumar M        | Rides:  2 | Ride Earn:   ₹248.89 | Fee Earn:   ₹24.00 | Total Earn:   ₹272.89 | Cash:     ₹0.00 | Digital:   ₹358.16
+  Surya V        | Rides:  1 | Ride Earn:    ₹33.47 | Fee Earn:   ₹20.00 | Total Earn:    ₹53.47 | Cash:    ₹70.18 | Digital:     ₹0.00
+  Prakash R      | Rides:  2 | Ride Earn:   ₹390.82 | Fee Earn:    ₹0.00 | Total Earn:   ₹390.82 | Cash:     ₹0.00 | Digital:   ₹512.96
+  Bala G         | Rides:  1 | Ride Earn:   ₹192.82 | Fee Earn:    ₹0.00 | Total Earn:   ₹192.82 | Cash:   ₹253.07 | Digital:     ₹0.00
+---------------------------------------------------------------------
+  Paid by Customers   : ₹3,451.86
+  Captain Earnings    : ₹2,629.99
+  Platform Commission : ₹657.50
+  GST (5%)            : ₹164.37
+  Cash Collected      : ₹1,270.74
+  Digital Collected   : ₹2,181.12
+  Books balanced      : YES

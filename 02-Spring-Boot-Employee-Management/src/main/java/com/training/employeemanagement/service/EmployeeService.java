@@ -2,8 +2,8 @@ package com.training.employeemanagement.service;
 
 import com.training.employeemanagement.dto.EmployeeRequest;
 import com.training.employeemanagement.dto.EmployeeResponse;
-import com.training.employeemanagement.exception.DuplicateEmployeeException;
-import com.training.employeemanagement.exception.ResourceNotFoundException;
+import com.training.employeemanagement.common.exception.DuplicateEmployeeException;
+import com.training.employeemanagement.common.exception.ResourceNotFoundException;
 import com.training.employeemanagement.model.Employee;
 import org.springframework.stereotype.Service;
 

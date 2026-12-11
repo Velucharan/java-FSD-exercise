@@ -9,6 +9,8 @@ target/
 *.iws
 *.ipr
 out/
+**/out/
+*.class
 
 # Eclipse / STS
 .settings/

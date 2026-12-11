@@ -1,4 +1,4 @@
-package com.training.employeemanagement.exception;
+package com.training.employeemanagement.common.exception;
 
 public class DuplicateEmployeeException extends RuntimeException {
     public DuplicateEmployeeException(String message) {

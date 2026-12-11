@@ -1,0 +1,121 @@
+[
+  {
+    "_id": { "$oid": "6744c0a1f1a2b3c4d5e6f701" },
+    "requestNo": "REQ-2026-000001",
+    "title": "AWS Sandbox Budget Approval",
+    "description": "Monthly sandbox budget increase for load testing",
+    "category": "FINANCE",
+    "priority": "MEDIUM",
+    "status": "DRAFT",
+    "createdBy": { "userId": "6744b0a1f1a2b3c4d5e6f004", "name": "Asha Nair" },
+    "archived": false,
+    "deleted": false,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": "Asha Nair",
+        "remarks": "Draft created",
+        "at": { "$date": "2026-04-01T09:00:00Z" }
+      }
+    ],
+    "createdAt": { "$date": "2026-04-01T09:00:00Z" },
+    "updatedAt": { "$date": "2026-04-01T09:00:00Z" },
+    "version": 1
+  },
+  {
+    "_id": { "$oid": "6744c0a1f1a2b3c4d5e6f703" },
+    "requestNo": "REQ-2026-000003",
+    "title": "MacBook Pro Procurement for Backend Team",
+    "description": "Need 2 high-memory laptops for Kubernetes local development",
+    "category": "PROCUREMENT",
+    "priority": "HIGH",
+    "status": "PENDING",
+    "createdBy": { "userId": "6744b0a1f1a2b3c4d5e6f004", "name": "Asha Nair" },
+    "assignedReviewer": { "userId": "6744b0a1f1a2b3c4d5e6f002", "name": "Ravi Kumar" },
+    "submittedAt": { "$date": "2026-04-02T09:30:00Z" },
+    "sla": { "dueAt": { "$date": "2026-04-03T09:30:00Z" }, "breached": false, "breachedAt": null },
+    "archived": false,
+    "deleted": false,
+    "history": [
+      {
+        "action": "CREATED",
+        "fromStatus": null,
+        "toStatus": "DRAFT",
+        "performedBy": "Asha Nair",
+        "remarks": "Initial draft",
+        "at": { "$date": "2026-04-02T09:00:00Z" }
+      },
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": "Asha Nair",
+        "remarks": "Submitted to Ravi Kumar",
+        "at": { "$date": "2026-04-02T09:30:00Z" }
+      }
+    ],
+    "createdAt": { "$date": "2026-04-02T09:00:00Z" },
+    "updatedAt": { "$date": "2026-04-02T09:30:00Z" },
+    "version": 2
+  },
+  {
+    "_id": { "$oid": "6744c0a1f1a2b3c4d5e6f705" },
+    "requestNo": "REQ-2026-000005",
+    "title": "Production Database Firewall Exception",
+    "description": "Urgent read-replica IP allowlist for analytics pipeline",
+    "category": "IT",
+    "priority": "CRITICAL",
+    "status": "ESCALATED",
+    "createdBy": { "userId": "6744b0a1f1a2b3c4d5e6f004", "name": "Asha Nair" },
+    "assignedReviewer": { "userId": "6744b0a1f1a2b3c4d5e6f002", "name": "Ravi Kumar" },
+    "submittedAt": { "$date": "2026-04-02T04:00:00Z" },
+    "sla": {
+      "dueAt": { "$date": "2026-04-02T08:00:00Z" },
+      "breached": true,
+      "breachedAt": { "$date": "2026-04-02T08:05:00Z" }
+    },
+    "escalatedAt": { "$date": "2026-04-02T08:05:00Z" },
+    "archived": false,
+    "deleted": false,
+    "history": [
+      {
+        "action": "SUBMITTED",
+        "fromStatus": "DRAFT",
+        "toStatus": "PENDING",
+        "performedBy": "Asha Nair",
+        "remarks": "Critical SLA 4h",
+        "at": { "$date": "2026-04-02T04:00:00Z" }
+      },
+      {
+        "action": "ESCALATED",
+        "fromStatus": "PENDING",
+        "toStatus": "ESCALATED",
+        "performedBy": "Priya Sharma",
+        "remarks": "SLA breached after 4 hours",
+        "at": { "$date": "2026-04-02T08:05:00Z" }
+      }
+    ],
+    "createdAt": { "$date": "2026-04-02T03:50:00Z" },
+    "updatedAt": { "$date": "2026-04-02T08:05:00Z" },
+    "version": 3
+  },
+  {
+    "_id": { "$oid": "6744c0a1f1a2b3c4d5e6f707" },
+    "requestNo": "REQ-2026-000007",
+    "title": "Duplicate Monitor Request",
+    "description": "Created by mistake and soft deleted",
+    "category": "GENERAL",
+    "priority": "LOW",
+    "status": "DRAFT",
+    "createdBy": { "userId": "6744b0a1f1a2b3c4d5e6f004", "name": "Asha Nair" },
+    "archived": false,
+    "deleted": true,
+    "deletedAt": { "$date": "2026-04-03T10:00:00Z" },
+    "history": [],
+    "createdAt": { "$date": "2026-04-03T09:50:00Z" },
+    "updatedAt": { "$date": "2026-04-03T10:00:00Z" },
+    "version": 2
+  }
+]
