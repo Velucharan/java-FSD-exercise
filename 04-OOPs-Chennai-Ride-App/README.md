@@ -6,13 +6,13 @@ Pure JDK 17 ride-hailing business engine for Chennai supporting Bike, Auto, Cab 
 
 **Windows (`build.bat`):**
 ```cmd
-cd 04-Chennai-Ride-App
+cd 04-OOPs-Chennai-Ride-App
 build.bat
 ```
 
 **macOS / Linux (`build.sh`):**
 ```bash
-cd 04-Chennai-Ride-App
+cd 04-OOPs-Chennai-Ride-App
 chmod +x build.sh
 ./build.sh
 ```
