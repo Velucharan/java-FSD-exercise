@@ -20,7 +20,7 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * Ride aggregate with encapsulated status transitions (no setStatus()).
+ * Ride aggregate with encapsulated state transitions through lifecycle methods.
  */
 public class Ride {
 

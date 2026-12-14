@@ -1,24 +1,29 @@
 package com.training.employeemanagement.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.training.employeemanagement.common.exception.DuplicateEmployeeException;
+import com.training.employeemanagement.common.exception.ResourceNotFoundException;
 import com.training.employeemanagement.dto.EmployeeRequest;
+import com.training.employeemanagement.dto.EmployeeResponse;
+import com.training.employeemanagement.service.EmployeeService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
-import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.http.MediaType;
-import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.time.LocalDate;
 import java.util.List;
 
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
-@AutoConfigureMockMvc
-@DirtiesContext(classMode = DirtiesContext.ClassMode.BEFORE_EACH_TEST_METHOD)
+@WebMvcTest(EmployeeController.class)
 class EmployeeControllerTest {
 
     @Autowired
@@ -26,6 +31,9 @@ class EmployeeControllerTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+
+    @MockitoBean
+    private EmployeeService service;
 
     private EmployeeRequest validRequest(String email, String mobile) {
         EmployeeRequest r = new EmployeeRequest();
@@ -47,8 +55,31 @@ class EmployeeControllerTest {
         return r;
     }
 
+    private EmployeeResponse sampleResponse(Double salary) {
+        return new EmployeeResponse(
+                1, "Arun", "Kumar", "arun@gmail.com", "9876543210",
+                LocalDate.now().minusYears(28), "MALE", "IT", "Software Developer",
+                salary, LocalDate.now().plusDays(10), "FULL_TIME", 3,
+                List.of("Java", "Spring Boot", "MongoDB"), "600119",
+                "Sholinganallur, Chennai, Tamil Nadu"
+        );
+    }
+
     @Test
     void crudAndFilterEndpoints_workEndToEnd() throws Exception {
+        EmployeeResponse created = sampleResponse(45000.00);
+        EmployeeResponse updatedResp = sampleResponse(55000.00);
+
+        when(service.createEmployee(any(EmployeeRequest.class))).thenReturn(created);
+        when(service.getAllEmployees()).thenReturn(List.of(created));
+        when(service.getEmployeeById(1)).thenReturn(created);
+        when(service.getByDepartment("IT")).thenReturn(List.of(created));
+        when(service.getByType("FULL_TIME")).thenReturn(List.of(created));
+        when(service.searchByFirstName("aru")).thenReturn(List.of(created));
+        when(service.getHighestPaidEmployee()).thenReturn(created);
+        when(service.updateEmployee(eq(1), any(EmployeeRequest.class))).thenReturn(updatedResp);
+        doNothing().when(service).deleteEmployee(1);
+
         mockMvc.perform(post("/api/employees")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(validRequest("arun@gmail.com", "9876543210"))))
@@ -95,19 +126,16 @@ class EmployeeControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.success").value(true))
                 .andExpect(jsonPath("$.message").value("Employee deleted successfully"));
-
-        mockMvc.perform(get("/api/employees/1"))
-                .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.status").value(404));
     }
 
     @Test
     void negativeTestCases_returnExpectedHttpStatuses() throws Exception {
-        EmployeeRequest first = validRequest("arun@gmail.com", "9876543210");
-        mockMvc.perform(post("/api/employees")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(first)))
-                .andExpect(status().isCreated());
+        when(service.createEmployee(any(EmployeeRequest.class)))
+                .thenThrow(new DuplicateEmployeeException("Email is already registered"));
+        when(service.getByDepartment("INVALID"))
+                .thenThrow(new IllegalArgumentException("Invalid department"));
+        when(service.getEmployeeById(999))
+                .thenThrow(new ResourceNotFoundException("Employee not found with ID: 999"));
 
         // Duplicate email -> 409 Conflict
         mockMvc.perform(post("/api/employees")

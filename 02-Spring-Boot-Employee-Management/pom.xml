@@ -13,7 +13,7 @@
     <artifactId>employee-management</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>employee-management</name>
-    <description>Spring Boot Employee Management REST API using ArrayList</description>
+    <description>Spring Boot Employee Management REST API with MongoDB</description>
     <properties>
         <java.version>21</java.version>
     </properties>
@@ -21,6 +21,10 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-mongodb</artifactId>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

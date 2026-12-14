@@ -1,10 +1,11 @@
 package com.training.employeemanagement.service;
 
-import com.training.employeemanagement.dto.EmployeeRequest;
-import com.training.employeemanagement.dto.EmployeeResponse;
 import com.training.employeemanagement.common.exception.DuplicateEmployeeException;
 import com.training.employeemanagement.common.exception.ResourceNotFoundException;
+import com.training.employeemanagement.dto.EmployeeRequest;
+import com.training.employeemanagement.dto.EmployeeResponse;
 import com.training.employeemanagement.model.Employee;
+import com.training.employeemanagement.repository.EmployeeRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -14,17 +15,23 @@ import java.util.stream.Collectors;
 
 @Service
 public class EmployeeService {
-    private final List<Employee> employees = new ArrayList<>();
-    private int nextId = 1;
+    private final EmployeeRepository repository;
     private static final Set<String> DEPARTMENTS = Set.of("IT", "HR", "FINANCE", "MARKETING", "SALES", "OPERATIONS");
     private static final Set<String> GENDERS = Set.of("MALE", "FEMALE", "OTHER");
     private static final Set<String> TYPES = Set.of("FULL_TIME", "PART_TIME", "CONTRACT");
 
-    public EmployeeResponse createEmployee(EmployeeRequest r) {
+    public EmployeeService(EmployeeRepository repository) {
+        this.repository = repository;
+    }
+
+    public synchronized EmployeeResponse createEmployee(EmployeeRequest r) {
         validateBusinessRules(r);
         checkDuplicates(r, null);
+        int nextId = repository.findTopByOrderByEmployeeIdDesc()
+                .map(existing -> existing.getEmployeeId() + 1)
+                .orElse(1);
         Employee e = new Employee(
-                nextId++,
+                nextId,
                 r.getFirstName().trim(),
                 r.getLastName().trim(),
                 normalize(r.getEmail()),
@@ -41,12 +48,11 @@ public class EmployeeService {
                 r.getPinCode(),
                 r.getAddress().trim()
         );
-        employees.add(e);
-        return toResponse(e);
+        return toResponse(repository.save(e));
     }
 
     public List<EmployeeResponse> getAllEmployees() {
-        return employees.stream().map(this::toResponse).toList();
+        return repository.findAll().stream().map(this::toResponse).toList();
     }
 
     public EmployeeResponse getEmployeeById(Integer id) {
@@ -72,11 +78,11 @@ public class EmployeeService {
         e.setSkills(cleanSkills(r.getSkills()));
         e.setPinCode(r.getPinCode());
         e.setAddress(r.getAddress().trim());
-        return toResponse(e);
+        return toResponse(repository.save(e));
     }
 
     public void deleteEmployee(Integer id) {
-        employees.remove(findEmployee(id));
+        repository.delete(findEmployee(id));
     }
 
     public List<EmployeeResponse> getByDepartment(String department) {
@@ -84,8 +90,7 @@ public class EmployeeService {
         if (!DEPARTMENTS.contains(d)) {
             throw new IllegalArgumentException("Invalid department. Allowed: " + DEPARTMENTS);
         }
-        return employees.stream()
-                .filter(e -> e.getDepartment().equals(d))
+        return repository.findByDepartment(d).stream()
                 .map(this::toResponse)
                 .toList();
     }
@@ -95,8 +100,7 @@ public class EmployeeService {
         if (!TYPES.contains(t)) {
             throw new IllegalArgumentException("Employment type must be FULL_TIME, PART_TIME or CONTRACT");
         }
-        return employees.stream()
-                .filter(e -> e.getEmploymentType().equals(t))
+        return repository.findByEmploymentType(t).stream()
                 .map(this::toResponse)
                 .toList();
     }
@@ -105,16 +109,13 @@ public class EmployeeService {
         if (firstName == null || firstName.isBlank()) {
             throw new IllegalArgumentException("First name search query is required");
         }
-        String query = normalize(firstName);
-        return employees.stream()
-                .filter(e -> e.getFirstName().toLowerCase(Locale.ROOT).contains(query))
+        return repository.findByFirstNameContainingIgnoreCase(firstName.trim()).stream()
                 .map(this::toResponse)
                 .toList();
     }
 
     public List<EmployeeResponse> sortBySalaryDesc() {
-        return employees.stream()
-                .sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
+        return repository.findAllByOrderBySalaryDesc().stream()
                 .map(this::toResponse)
                 .toList();
     }
@@ -123,14 +124,13 @@ public class EmployeeService {
         if (amount == null || amount < 0) {
             throw new IllegalArgumentException("Salary threshold must be non-negative");
         }
-        return employees.stream()
-                .filter(e -> e.getSalary() > amount)
+        return repository.findBySalaryGreaterThan(amount).stream()
                 .map(this::toResponse)
                 .toList();
     }
 
     public Map<String, Double> getAverageSalaryByDepartment() {
-        return employees.stream()
+        return repository.findAll().stream()
                 .collect(Collectors.groupingBy(
                         Employee::getDepartment,
                         TreeMap::new,
@@ -139,8 +139,7 @@ public class EmployeeService {
     }
 
     public EmployeeResponse getHighestPaidEmployee() {
-        return employees.stream()
-                .max(Comparator.comparingDouble(Employee::getSalary))
+        return repository.findTopByOrderBySalaryDesc()
                 .map(this::toResponse)
                 .orElseThrow(() -> new ResourceNotFoundException("No employees found"));
     }
@@ -149,16 +148,13 @@ public class EmployeeService {
         if (start == null || end == null || start.isAfter(end)) {
             throw new IllegalArgumentException("Start date must be before or equal to end date");
         }
-        return employees.stream()
-                .filter(e -> !e.getJoiningDate().isBefore(start) && !e.getJoiningDate().isAfter(end))
+        return repository.findByJoiningDateGreaterThanEqualAndJoiningDateLessThanEqual(start, end).stream()
                 .map(this::toResponse)
                 .toList();
     }
 
     private Employee findEmployee(Integer id) {
-        return employees.stream()
-                .filter(e -> e.getEmployeeId().equals(id))
-                .findFirst()
+        return repository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Employee not found with ID: " + id));
     }
 
@@ -192,13 +188,15 @@ public class EmployeeService {
 
     private void checkDuplicates(EmployeeRequest r, Integer currentId) {
         String email = normalize(r.getEmail());
-        boolean emailExists = employees.stream()
-                .anyMatch(e -> e.getEmail().equalsIgnoreCase(email) && !e.getEmployeeId().equals(currentId));
+        boolean emailExists = currentId == null
+                ? repository.existsByEmailIgnoreCase(email)
+                : repository.existsByEmailIgnoreCaseAndEmployeeIdNot(email, currentId);
         if (emailExists) {
             throw new DuplicateEmployeeException("Email is already registered");
         }
-        boolean mobileExists = employees.stream()
-                .anyMatch(e -> e.getMobileNumber().equals(r.getMobileNumber()) && !e.getEmployeeId().equals(currentId));
+        boolean mobileExists = currentId == null
+                ? repository.existsByMobileNumber(r.getMobileNumber())
+                : repository.existsByMobileNumberAndEmployeeIdNot(r.getMobileNumber(), currentId);
         if (mobileExists) {
             throw new DuplicateEmployeeException("Mobile number is already registered");
         }

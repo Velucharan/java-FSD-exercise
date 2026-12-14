@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 public class PaymentService {
 
     /**
-     * Collects payment using dynamic dispatch on Payable.pay(Money) without instanceof checks.
+     * Collects payment using polymorphic dispatch on Payable.pay(Money).
      */
     public PaymentStatus processPayment(Ride ride,
                                         Payable payable,
